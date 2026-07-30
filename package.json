@@ -1,0 +1,19 @@
+{
+  "name": "htmltomarkdown",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker — convert any HTML page to Markdown via GET /html2markdown?target=URL",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "node-html-markdown": "^2.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250214.0",
+    "wrangler": "^3.107.0",
+    "typescript": "^5.7.0"
+  }
+}

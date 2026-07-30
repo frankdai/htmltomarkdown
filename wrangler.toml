@@ -1,0 +1,8 @@
+name = "htmltomarkdown"
+main = "src/index.ts"
+compatibility_date = "2025-02-14"
+
+[env.production]
+routes = [{ pattern = "html2markdown", zone_id = "" }]
+
+# No secrets needed — this worker is fully self-contained

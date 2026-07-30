@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>htmltomarkdown bookmarklet</title>
+</head>
+<body>
+  <h1>htmltomarkdown — Bookmarklet</h1>
+
+  <p>
+    Drag this link to your bookmarks bar (or right-click → bookmark this link):
+  </p>
+
+  <p>
+    <a
+      href="javascript:(()=>{const u=encodeURIComponent(location.href);const s='https://YOUR-WORKER.workers.dev/html2markdown?target='+u;fetch(s).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(md=>{const b=new Blob([md],{type:'text/markdown'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=location.hostname.replace(/^www\./,'')+'.md';a.click();URL.revokeObjectURL(a.href)}).catch(e=>alert('html2markdown failed: '+e.message))})();"
+      style="display:inline-block;padding:10px 20px;background:#f66;color:#fff;text-decoration:none;border-radius:6px;font:bold 16px sans-serif;"
+    >
+      ⇩ Convert to Markdown
+    </a>
+  </p>
+
+  <h2>How to use</h2>
+  <ol>
+    <li>Deploy the worker (see README) and replace <code>YOUR-WORKER.workers.dev</code> in the link above with your actual worker URL.</li>
+    <li>Drag the bookmarklet to your bookmarks bar.</li>
+    <li>Navigate to any page and click the bookmarklet.</li>
+    <li>It fetches the markdown and auto-downloads a <code>.md</code> file.</li>
+  </ol>
+
+  <h2>Source (minified)</h2>
+  <pre><code>javascript:(()=>{
+  const u=encodeURIComponent(location.href);
+  const s='https://YOUR-WORKER.workers.dev/html2markdown?target='+u;
+  fetch(s).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()})
+  .then(md=>{
+    const b=new Blob([md],{type:'text/markdown'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(b);
+    a.download=location.hostname.replace(/^www\./,'')+'.md';
+    a.click();
+    URL.revokeObjectURL(a.href)
+  }).catch(e=>alert('html2markdown failed: '+e.message))
+})();</code></pre>
+
+  <h2>Readable version</h2>
+  <pre><code>javascript:(() => {
+  // Encode the current page URL
+  const target = encodeURIComponent(location.href);
+
+  // Point to your deployed worker
+  const workerUrl = 'https://YOUR-WORKER.workers.dev/html2markdown?target=' + target;
+
+  fetch(workerUrl)
+    .then(res => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    })
+    .then(markdown => {
+      // Trigger a file download
+      const blob = new Blob([markdown], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = location.hostname.replace(/^www\./, '') + '.md';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    })
+    .catch(err => alert('html2markdown failed: ' + err.message));
+})();</code></pre>
+</body>
+</html>
