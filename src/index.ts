@@ -103,7 +103,7 @@ export default {
       status: 200,
       headers: {
         'content-type': 'text/markdown; charset=utf-8',
-        'content-disposition': `inline; filename="${filename}"`,
+        'content-disposition': `attachment; filename="${filename}"`,
         'x-source-url': finalUrl,
       },
     });
